@@ -1,0 +1,24 @@
+{
+  "name": "netplix",
+  "version": "1.0.0",
+  "description": "> Goal: Build **NetPlix**, a personal Netflix-like web app that lets you **browse** movies + TV series and **play** via the free source API provided by **vidsrc.ru**.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "vite build web",
+    "start": "NODE_ENV=production node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "vue": "^3.5.39",
+    "vue-router": "^4.6.4",
+    "pinia": "^4.0.2"
+  },
+  "devDependencies": {
+    "vite": "^8.1.1",
+    "@vitejs/plugin-vue": "^6.0.7"
+  }
+}
