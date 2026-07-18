@@ -8,12 +8,22 @@ const API_BASE = '/api/tmdb'
 
 async function getJSON(path) {
   const res = await fetch(`${API_BASE}${path}`)
+
   if (!res.ok) {
     const text = await res.text().catch(() => '')
     throw new Error(`TMDb proxy error: ${res.status} ${res.statusText} ${text}`)
   }
-  return res.json()
+
+  // Some failures return HTML/text; res.json() would throw SyntaxError.
+  // Read raw body first so we can surface the real backend error.
+  const text = await res.text()
+  try {
+    return JSON.parse(text)
+  } catch (e) {
+    throw new Error(`TMDb proxy returned non-JSON response for ${path}. Body: ${text.slice(0, 500)}`)
+  }
 }
+
 
 
 export const tmdbClient = {

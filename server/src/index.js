@@ -125,13 +125,32 @@ app.get('/api/tmdb/tv/:id', async (req, res) => {
   res.json(data)
 })
 
+app.get('/api/tmdb/tv/:id/season/:season_number', async (req, res) => {
+  const data = await tmdbFetch(
+    `/tv/${encodeURIComponent(req.params.id)}/season/${encodeURIComponent(req.params.season_number)}`
+  )
+  res.json(data)
+})
+
+
 app.get('/api/health', (req, res) => res.json({ ok: true }))
 
 app.get('/api', (req, res) => {
   res.json({ ok: true, service: 'netplix-server', routes: true })
 })
 
+// Health route must stay above Vite/SPA fallbacks.
+app.get('*', (req, res) => {
+  // Prevent frontend index.html from being returned for /api/* routes.
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).json({ error: `No route for ${req.path}` })
+  }
+
+  res.status(404).send('Not Found')
+})
+
 app.listen(PORT, () => {
   console.log(`[netplix-server] listening on http://localhost:${PORT}`)
 })
+
 
