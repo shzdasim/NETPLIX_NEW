@@ -3,8 +3,14 @@ import cors from 'cors'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { createServer as createViteServer } from 'vite'
+import dotenv from 'dotenv'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
+
+dotenv.config({ path: path.join(__dirname, '.env') })
+
+
+
 
 const app = express()
 app.use(cors())
@@ -221,7 +227,7 @@ async function setupFrontend() {
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       root: path.join(__dirname, 'web'),
-      server: { middlewareMode: true, host: '0.0.0.0', port: 3000, allowedHosts: 'all' },
+      server: { middlewareMode: true, host: 'localhost', port: 3000, allowedHosts: 'all' },
       appType: 'spa'
     })
     app.use(vite.middlewares)
@@ -238,6 +244,6 @@ async function setupFrontend() {
 
 await setupFrontend()
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`[netplix] Listening on http://0.0.0.0:${PORT}`)
+app.listen(PORT, 'localhost', () => {
+  console.log(`[netplix] Listening on http://localhost:${PORT}`)
 })
